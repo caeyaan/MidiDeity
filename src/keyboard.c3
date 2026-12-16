@@ -35,15 +35,8 @@ fn int getKeyboarInput(int original)
         case 'k':
             freq = (int)notes::getNoteFromBase(12, 12);
 
-        case '1':
-            freq = (int)notes::getNoteFromBase(1, 1);
-        case '2':
-            freq = (int)notes::getNoteFromBase(-1, 1);
-        case '0':
-            freq = (int)notes::getNoteFromBase(0, 1);
-
-        case ' ':
-            freq = (int)notes::getNoteFromBase(45, 12);
+        case ' ': // space
+            freq = notes::BASE_FREQ;
 
         default:
             return original;
