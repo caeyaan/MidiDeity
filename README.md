@@ -12,6 +12,7 @@ I'm also doing this mostly for learning managing libraries and coding in general
 Currently I added these notes:
 - `z x c v b n m`: notes from C to to B
 - `s d g h j k`: notes from C# to Bb
-- `<space>`: resets current note to C
+- `<space>`: resets current note to C, octave 0.
+- `<left> <right>`: decrement/increment octave (press a new note to update).
 
 You can edit `./src/keyboard.c3` to add notes.
