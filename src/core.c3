@@ -43,12 +43,12 @@ fn int main(String[] args)
     AudioStream synth = rl::loadAudioStream(SAMPLE_RATE, SAMPLE_SIZE, 1);
     defer rl::unloadAudioStream(synth);
 
-    float pan    = 0.0;
-    Sine sine    = {
+    float pan  = 0.0;
+    Sine sine  = {
         .curFreq = 440, .freq = notes::BASE_FREQ, .index = 0, .startTime = 0,
-        .volume = 0.25f
+        .volume = 1.25f
     };
-    float phaser = 1.0;
+    int phaser = 110000000;
 
     rl::setAudioStreamPan(synth, pan);
     rl::playAudioStream(synth);
@@ -67,8 +67,7 @@ fn int main(String[] args)
                 int wavelength = SAMPLE_RATE / sine.curFreq;
 
                 float phase = 2 * PI * sine.index++ / (float)wavelength;
-                buffer[i] = math::sin(phase * phaser) * sine.volume;
-                //phaser *= 1.00001;
+                buffer[i] = math::sin(phase + phaser) * sine.volume;
 
                 if (sine.index >= wavelength)
                 {
