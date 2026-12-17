@@ -6,7 +6,6 @@ import std::math;
 import notes;
 import keyboard;
 
-
 const int BUFFER_SIZE = 4096;
 const int SAMPLE_RATE = 44100;
 const int SAMPLE_SIZE = 32;
