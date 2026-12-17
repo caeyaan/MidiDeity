@@ -13,7 +13,6 @@ const int SAMPLE_SIZE = 32;
 
 const float PI = 3.141592653589793;
 
-
 struct Sine
 {
     int curFreq; // ignore this
@@ -47,7 +46,9 @@ fn int main(String[] args)
     defer rl::unloadAudioStream(synth);
 
     float pan    = 0.0;
-    Sine sine    = { .curFreq = 440, .freq = notes::BASE_FREQ, .index = 0, .startTime = 0 };
+    Sine sine    = {
+        .curFreq = 440, .freq = notes::BASE_FREQ, .index = 0, .startTime = 0
+    };
     float phaser = 1.0;
 
     rl::setAudioStreamPan(synth, pan);

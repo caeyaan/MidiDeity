@@ -1,0 +1,5 @@
+use_tabs: false
+indent_width: 4
+brace_style: ALLMAN
+else_on_newline: false
+max_line_length: 80
