@@ -4,6 +4,9 @@ import rl;
 
 fn int getKeyboarInput(int original)
 {
+    if (rl::isKeyPressed(Key.KEY_LEFT)) notes::octave--;
+    if (rl::isKeyPressed(Key.KEY_RIGHT)) notes::octave++;
+
     int freq;
     switch (rl::getCharPressed())
     {
@@ -32,8 +35,6 @@ fn int getKeyboarInput(int original)
             freq = (int)notes::getNoteFromBase(8, 12);
         case 'j':
             freq = (int)notes::getNoteFromBase(10, 12);
-        case 'k':
-            freq = (int)notes::getNoteFromBase(12, 12);
 
         case ' ': // space
             freq = notes::BASE_FREQ;

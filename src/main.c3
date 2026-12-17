@@ -51,7 +51,7 @@ fn int main(String[] args)
         sine.freq = keyboard::getKeyboarInput(sine.freq);
 
         // synth
-        synthesizer::updateSine(synth, &sine, buffer, rl::getTime());
+        synthesizer::updateSine(synth, &sine, buffer);
 
         // draw
         rl::beginDrawing();

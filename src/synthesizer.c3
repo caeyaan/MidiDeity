@@ -27,7 +27,6 @@ fn void updateSine(
     AudioStream synth,
     Sine* sine,
     float[BUFFER_SIZE] buffer,
-    double time
 )
 {
     if (rl::isAudioStreamProcessed(synth))
@@ -43,57 +42,3 @@ fn void updateSine(
         rl::updateAudioStream(synth, &buffer[0], BUFFER_SIZE);
     }
 }
-
-
-/*
-fn int main(String[] args)
-{
-    // init rl
-    rl::initWindow(800, 450, "bob");
-    rl::initAudioDevice();
-
-    // config
-    rl::setTargetFPS(120);
-    rl::setExitKey(rl::Key.KEY_ESCAPE);
-    rl::toggleFullscreen();
-
-    defer // close rl
-    {
-        rl::closeAudioDevice();
-        rl::closeWindow();
-    }
-
-    float[BUFFER_SIZE] buffer = {};
-    rl::setAudioStreamBufferSizeDefault(BUFFER_SIZE);
-
-    AudioStream synth = rl::loadAudioStream(SAMPLE_RATE, SAMPLE_SIZE, 1);
-    defer rl::unloadAudioStream(synth);
-
-    float pan  = 0.0;
-    Sine sine  = {
-        .curFreq = 440, .freq = notes::BASE_FREQ, .index = 0, .startTime = 0,
-        .volume = 1.25f
-    };
-    int phaser = 110000000;
-
-    rl::setAudioStreamPan(synth, pan);
-    rl::playAudioStream(synth);
-
-    // main loop
-    while (!rl::windowShouldClose())
-    {
-        if (rl::isKeyPressed(rl::Key.KEY_F11)) rl::toggleFullscreen();
-        sine.freq = keyboard::getKeyboarInput(sine.freq);
-
-
-        // draw
-        rl::beginDrawing();
-        {
-            rl::clearBackground(rl::Hue.BLACK);
-            rl::drawText("Hello", 40, 36, 800, rl::getColor(0xFFFFFFFF));
-        }
-        rl::endDrawing();
-    }
-    return 0;
-}
-*/
