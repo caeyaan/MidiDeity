@@ -1,23 +1,22 @@
-module md;
+module core;
 
 import rl;
 import std::math;
-
 import notes;
 import keyboard;
 
 const int BUFFER_SIZE = 4096;
 const int SAMPLE_RATE = 44100;
 const int SAMPLE_SIZE = 32;
-
-const float PI = 3.141592653589793;
+const float PI        = 3.141592653589793;
 
 struct Sine
 {
     int curFreq; // ignore this
-    int freq; // you'll want to set this to .. whatever
+    int freq; // you'll want to set this to your freq
     int index;
     double startTime;
+    float volume;
 }
 
 
@@ -46,7 +45,8 @@ fn int main(String[] args)
 
     float pan    = 0.0;
     Sine sine    = {
-        .curFreq = 440, .freq = notes::BASE_FREQ, .index = 0, .startTime = 0
+        .curFreq = 440, .freq = notes::BASE_FREQ, .index = 0, .startTime = 0,
+        .volume = 0.25f
     };
     float phaser = 1.0;
 
@@ -67,7 +67,7 @@ fn int main(String[] args)
                 int wavelength = SAMPLE_RATE / sine.curFreq;
 
                 float phase = 2 * PI * sine.index++ / (float)wavelength;
-                buffer[i] = math::sin(phase * phaser);
+                buffer[i] = math::sin(phase * phaser) * sine.volume;
                 //phaser *= 1.00001;
 
                 if (sine.index >= wavelength)
