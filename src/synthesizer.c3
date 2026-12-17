@@ -1,4 +1,4 @@
-module core;
+module synthesizer;
 
 import rl;
 import std::math;
@@ -12,14 +12,40 @@ const float PI        = 3.141592653589793;
 
 struct Sine
 {
-    int curFreq; // ignore this
-    int freq; // you'll want to set this to your freq
-    int index;
-    double startTime;
+    //int curFreq; // ignore this
+    //int index; // ignore this
+    //double startTime; // ignore this
+
+    float phase;
+    int freq;
     float volume;
+    float phaser;
 }
 
 
+fn void updateSine(
+    AudioStream synth,
+    Sine* sine,
+    float[BUFFER_SIZE] buffer,
+    double time
+)
+{
+    if (rl::isAudioStreamProcessed(synth))
+    {
+        float phaseDelta = 2 * PI * sine.freq / SAMPLE_RATE;
+
+        for (int i = 0; i < BUFFER_SIZE; i++)
+        {
+            sine.phase += phaseDelta;
+            if (sine.phase >= 2 * PI) sine.phase -= 2.0f * PI;
+            buffer[i] = math::sin(sine.phase + sine.phaser) * sine.volume;
+        }
+        rl::updateAudioStream(synth, &buffer[0], BUFFER_SIZE);
+    }
+}
+
+
+/*
 fn int main(String[] args)
 {
     // init rl
@@ -59,25 +85,6 @@ fn int main(String[] args)
         if (rl::isKeyPressed(rl::Key.KEY_F11)) rl::toggleFullscreen();
         sine.freq = keyboard::getKeyboarInput(sine.freq);
 
-        // sound
-        if (rl::isAudioStreamProcessed(synth))
-        {
-            for (int i = 0; i < BUFFER_SIZE; i++)
-            {
-                int wavelength = SAMPLE_RATE / sine.curFreq;
-
-                float phase = 2 * PI * sine.index++ / (float)wavelength;
-                buffer[i] = math::sin(phase + phaser) * sine.volume;
-
-                if (sine.index >= wavelength)
-                {
-                    sine.curFreq = sine.freq;
-                    sine.index = 0;
-                    sine.startTime = rl::getTime();
-                }
-            }
-            rl::updateAudioStream(synth, &buffer[0], BUFFER_SIZE);
-        }
 
         // draw
         rl::beginDrawing();
@@ -89,3 +96,4 @@ fn int main(String[] args)
     }
     return 0;
 }
+*/
